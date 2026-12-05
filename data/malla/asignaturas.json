@@ -196,7 +196,7 @@
     "obligatoria": true,
     "agrupacion": "sistemas-energia-electrica",
     "semestre": 5,
-    "prerrequisitos": ["1000017-M"],
+    "prerrequisitos": ["1000017-M", "3006905", "1000006-M"],
     "whatsapp": ""
   },
   {
