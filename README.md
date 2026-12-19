@@ -11,6 +11,7 @@ Sitio web oficial del programa de Ingeniería de Petróleos de la Facultad de Mi
 | `intercampus.html` | Rutas intercampus (Robledo ➔ El Volador, El Volador ➔ Robledo, Río ➔ El Volador), cálculo de próxima salida en tiempo real, guía explicativa y láminas oficiales |
 | `info.html` | Información general y guía estudiantil (P.A.P.A., bolsa de créditos SIA 172+86=258, horas de corresponsabilidad, citas SIA, simulador interactivo y preguntas frecuentes) |
 | `convenios.html` | Convenios de la UNAL (Coursera, MATLAB, Microsoft 365) y beneficios para estudiantes (Autodesk, GitHub, JetBrains, Spotify): lista interactiva con pasos de activación |
+| `herramientas.html` | ¿Coroné? (nota que necesitas para ganar), Calculadora PAPA, Unir PDF e Imagen y PDF. Todo corre en el navegador, sin subir archivos |
 
 ## Arquitectura de datos
 
@@ -44,6 +45,13 @@ Fuente de la malla: *Programa Curricular – Ingeniería de Petróleos*, Vicedec
   - Canal oficial WhatsApp: [Canal de Ingeniería de Petróleos](https://whatsapp.com/channel/0029VbEEsdM65yD9mq9N473a)
   - Carpeta Drive de Recursos: [Carpeta de Recursos Drive](https://drive.google.com/drive/folders/13btKaAwohCnTAlaL8fCoXcSJdNkIVobu?usp=drive_link)
 - **Creación y Desarrollo Web:** Santiago Escobar Arias · Representante Estudiantil de Ingeniería de Sistemas (WhatsApp: +57 312 377 2091 · Correo: `saescobara@unal.edu.co` · Instagram: `@s_escobar__`)
+
+## Herramientas (build)
+El código de `herramientas.html` vive en `scripts/herramientas/` y se empaqueta a `js/herramientas/` (pdf-lib y pdf.js incluidos). Solo hace falta repetirlo si cambias esas fuentes:
+```bash
+npx esbuild scripts/herramientas/papa.js scripts/herramientas/unir-pdf.js scripts/herramientas/imagen-pdf.js --bundle --splitting --format=esm --minify --target=es2022 --charset=utf8 --outdir=js/herramientas
+```
+(requiere `npm i pdf-lib@1.17.1 pdfjs-dist` en alguna carpeta resoluble; `corone.js` y `pdf.worker.min.mjs` se copian tal cual).
 
 ## Ver el sitio en local
 

@@ -12,16 +12,24 @@
   <meta name="description" content="Consulta tu nivel en la carrera de Ingeniería Eléctrica, tu proyección de graduación, créditos aprobados y materias cursadas a partir de tu historia académica del SIA.">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1E1918">
+  <meta name="theme-color" content="#FAF7F6">
   <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Eléctrica UNAL">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Alfa+Slab+One&family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/titulo-electrico.css">
   <link rel="stylesheet" href="css/avance.css">
   <link rel="stylesheet" href="css/sofia.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/titulo-electrico.js" defer></script>
   <script src="js/sofia.js" defer></script>
 </head>
 <body data-pagina="avance">
@@ -31,15 +39,12 @@
   <!-- PORTADA -->
   <section class="portada portada--corta foto foto--panoramica">
     <div class="contenedor portada__contenido">
-      <div class="portada__logo-wrap">
-        <img class="portada__logo" src="img/logo-electrica.png" alt="Logo de Ingeniería Eléctrica · Facultad de Minas" width="115" height="115">
-      </div>
-      <p class="portada__lugar">Tu progreso en la carrera · Facultad de Minas · UNAL Medellín</p>
-      <h1 class="portada__titulo">
+      <p class="portada__lugar" data-enter>Tu progreso en la carrera · Facultad de Minas · UNAL Medellín</p>
+      <h1 class="portada__titulo" data-enter>
         <span class="portada__antetitulo">Mi</span>
         <span class="letras-varsity" data-texto="Avance">Avance</span>
       </h1>
-      <p class="portada__texto">Herramienta interactiva para estudiantes de Ingeniería Eléctrica. Consulta tu nivel de progreso, créditos aprobados, proyección de graduación estimada y bitácora de materias.</p>
+      <p class="portada__texto" data-enter>Herramienta interactiva para estudiantes de Ingeniería Eléctrica. Consulta tu nivel de progreso, créditos aprobados, proyección de graduación estimada y bitácora de materias.</p>
     </div>
   </section>
 

@@ -1,0 +1,65 @@
+/**
+ * SISTEMA DE MOVIMIENTO · LENIS + GSAP + EMIL DESIGN ENG
+ * Principios: transform & opacity únicamente, fallbacks inmediatos para reduced-motion.
+ */
+
+/* Barra de progreso de lectura superior */
+.scroll-progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ambar-electrico), var(--volt-amarillo), var(--cian-electrico));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1200;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Micro-interacciones táctiles (Emil Design Eng) */
+.btn-tactil,
+.nav-nodo,
+.acceso-rapido,
+.ruta-card,
+.rasgo,
+.simulador-tab,
+.telemetria-card,
+.materia-chip {
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.btn-tactil:active,
+.acceso-rapido:active,
+.simulador-tab:active,
+.materia-chip:active {
+  transform: scale(0.97);
+}
+
+/* Anillo de foco accesible e instantáneo */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--cian-electrico);
+  outline-offset: 3px;
+  transition: none;
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .scroll-progreso {
+    display: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

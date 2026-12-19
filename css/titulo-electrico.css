@@ -1,0 +1,113 @@
+/**
+ * PLATAFORMA DIGITAL · INGENIERÍA ELÉCTRICA (UNAL MEDELLÍN)
+ * Título de portada hecho de electricidad: amarillo voltaico y azul eléctrico.
+ * Los arcos son dos copias del texto (data-texto) con un filtro de turbulencia que js/titulo-electrico.js
+ * inyecta. Sin ese script, o con movimiento reducido, queda el degradado con su brillo estático.
+ * © 2026 Santiago Escobar Arias. Todos los derechos reservados.
+ */
+
+.portada__antetitulo { color: var(--cian-brillante); }
+
+.letras-varsity {
+  position: relative;
+  display: inline-block;
+  color: var(--volt-amarillo);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--volt-amarillo) 40%, transparent));
+}
+@supports (background-clip: text) {
+  .letras-varsity {
+    background: linear-gradient(95deg, var(--volt-amarillo) 0%, var(--volt-amarillo) 50%, var(--cian-brillante) 100%) 0 0 / 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Arcos: solo con el script activo y sin movimiento reducido */
+.titulo-electrico-on .letras-varsity::before,
+.titulo-electrico-on .letras-varsity::after {
+  content: attr(data-texto) / "";
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  background: none;
+  -webkit-text-fill-color: transparent;
+}
+.titulo-electrico-on .letras-varsity::before {
+  -webkit-text-stroke: 2px var(--cian-brillante);
+  filter: url(#rayo-grueso) drop-shadow(0 0 6px var(--cian-electrico));
+  animation: titulo-chispa 1.7s steps(1) infinite;
+}
+.titulo-electrico-on .letras-varsity::after {
+  -webkit-text-stroke: 1px var(--dorado-suave);
+  filter: url(#rayo-fino) drop-shadow(0 0 3px var(--volt-amarillo));
+  animation: titulo-chispa 1.1s steps(1) -.4s infinite;
+}
+@keyframes titulo-chispa {
+  0%   { opacity: .95; }
+  7%   { opacity: .2; }
+  11%  { opacity: 1; }
+  38%  { opacity: .55; }
+  42%  { opacity: 1; }
+  71%  { opacity: .3; }
+  74%  { opacity: .9; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letras-varsity { animation: titulo-brillo 6s ease-in-out infinite alternate; }
+}
+@keyframes titulo-brillo { to { background-position: 100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .titulo-electrico-on .letras-varsity::before,
+  .titulo-electrico-on .letras-varsity::after { display: none; }
+}
+
+/* ---------- Landing: «Ingeniería Eléctrica» sobre papel claro ---------- */
+.hero-titulo__cian, .hero-titulo__volt {
+  position: relative;
+  align-self: flex-start;
+  text-shadow: none;
+}
+.hero-titulo__cian { --arco-a: var(--cian-electrico); --arco-b: var(--volt-amarillo); }
+.hero-titulo__volt { --arco-a: var(--volt-amarillo); --arco-b: var(--cian-electrico); }
+@supports (background-clip: text) {
+  .hero-titulo__cian, .hero-titulo__volt {
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-titulo__cian { background-image: linear-gradient(95deg, var(--cian-electrico) 0%, var(--cian-electrico) 50%, var(--cian-brillante) 100%); }
+  .hero-titulo__volt { background-image: linear-gradient(95deg, var(--ambar-electrico) 0%, var(--ambar-electrico) 50%, var(--volt-amarillo) 100%); }
+}
+.hero-titulo__cian { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cian-electrico) 35%, transparent)); }
+.hero-titulo__volt { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--volt-amarillo) 45%, transparent)); }
+.titulo-electrico-on .hero-titulo__cian::before, .titulo-electrico-on .hero-titulo__cian::after,
+.titulo-electrico-on .hero-titulo__volt::before, .titulo-electrico-on .hero-titulo__volt::after {
+  content: attr(data-texto) / "";
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-text-fill-color: transparent;
+}
+.titulo-electrico-on :is(.hero-titulo__cian, .hero-titulo__volt)::before {
+  -webkit-text-stroke: 2px var(--arco-a);
+  filter: url(#rayo-grueso) drop-shadow(0 0 6px var(--arco-a));
+  animation: titulo-chispa 1.7s steps(1) infinite;
+}
+.titulo-electrico-on :is(.hero-titulo__cian, .hero-titulo__volt)::after {
+  -webkit-text-stroke: 1px var(--arco-b);
+  filter: url(#rayo-fino) drop-shadow(0 0 3px var(--arco-b));
+  animation: titulo-chispa 1.1s steps(1) -.4s infinite;
+}
+.titulo-electrico-on .hero-titulo__volt::before { animation-delay: -.9s; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-titulo__cian, .hero-titulo__volt { animation: titulo-brillo 6s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titulo-electrico-on :is(.hero-titulo__cian, .hero-titulo__volt)::before,
+  .titulo-electrico-on :is(.hero-titulo__cian, .hero-titulo__volt)::after { display: none; }
+}

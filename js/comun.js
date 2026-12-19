@@ -179,7 +179,8 @@ const PAGINAS = [
   { id: 'malla', texto: 'Malla', url: 'malla.html', tag: '03' },
   { id: 'intercampus', texto: 'Intercampus', url: 'intercampus.html', tag: '04' },
   { id: 'convenios', texto: 'Convenios', url: 'convenios.html', tag: '05' },
-  { id: 'info', texto: 'Información', url: 'info.html', tag: '06' },
+  { id: 'herramientas', texto: 'Herramientas', url: 'herramientas.html', tag: '06' },
+  { id: 'info', texto: 'Información', url: 'info.html', tag: '07' },
 ];
 
 function pintarBarra() {
@@ -199,43 +200,35 @@ function pintarBarra() {
           </div>
         </a>
 
-        <!-- BOTÓN MENÚ MÓVIL CON ESTILO DISYUNTOR -->
+        <!-- BOTÓN MENÚ MÓVIL -->
         <button class="barra__boton-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-navegacion" aria-label="Abrir menú de navegación">
           <span class="barra__icono barra__icono--abrir" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
           </span>
           <span class="barra__icono barra__icono--cerrar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </span>
-          <span class="barra__boton-texto">Circuito</span>
+          <span class="barra__boton-texto">Menú</span>
         </button>
 
         <!-- RIEL DE NAVEGACIÓN DE ALTA POTENCIA (CIRCUITO CON ARCO DE PLASMA) -->
         <nav class="nav-circuito" id="menu-navegacion" aria-label="Módulos del portal">
-          <!-- Lienzo dinámico de rayo de plasma viajero entre pestañas -->
           <canvas class="nav-circuito__rayo-canvas" id="canvas-rayo-nav"></canvas>
-
-          <!-- Pista conductora con slider de arco voltaico -->
           <div class="nav-circuito__pista" id="nav-pista" aria-hidden="true">
-            <div class="nav-circuito__slider" id="nav-circuito-slider">
-              <span class="circuito-slider__arco"></span>
-              <span class="circuito-slider__spark"></span>
-            </div>
+            <div class="nav-circuito__slider" id="nav-circuito-slider"></div>
           </div>
 
-          <!-- Nodos terminales de navegación -->
           <div class="nav-circuito__nodos" id="nav-nodos">
             ${PAGINAS.map((p, idx) => {
               const esActiva = p.id === actual;
               return `
-                <a href="${p.url}" 
-                   class="nav-nodo ${esActiva ? 'is-activa' : ''}" 
+                <a href="${p.url}"
+                   class="nav-nodo ${esActiva ? 'is-activa' : ''}"
                    data-pagina-id="${p.id}"
                    data-indice="${idx}"
                    ${esActiva ? 'aria-current="page"' : ''}>
                   <span class="nav-nodo__tag">${p.tag}</span>
                   <span class="nav-nodo__nombre">${p.texto}</span>
-                  <span class="nav-nodo__pin" aria-hidden="true"></span>
                 </a>
               `;
             }).join('')}
@@ -246,6 +239,10 @@ function pintarBarra() {
 
   configurarMenuMovil();
   iniciarCircuitoNav();
+  window.addEventListener('scroll', () => {
+    const barra = $('#encabezado-barra');
+    if (barra) barra.classList.toggle('is-scrolled', window.scrollY > 12);
+  }, { passive: true });
 }
 
 function iniciarCircuitoNav() {
@@ -407,15 +404,15 @@ function iniciarCircuitoNav() {
   function posicionarArco(el, animado = true) {
     if (!el) return;
     const ancho = el.offsetWidth;
-    const izquierda = el.offsetLeft;
+    const izquierda = el.offsetLeft - 4;
 
     if (!animado) {
       slider.style.transition = 'none';
     } else {
-      slider.style.transition = 'left 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2), width 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2), transform 0.34s ease';
+      slider.style.transition = 'transform 0.32s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease';
     }
 
-    slider.style.left = `${izquierda}px`;
+    slider.style.transform = `translateX(${izquierda}px)`;
     slider.style.width = `${ancho}px`;
 
     if (!animado) {
@@ -526,8 +523,11 @@ function pintarPie() {
   $('#pie').outerHTML = `
     <footer class="pie">
       <div class="pie__marca-central">
-        <div class="pie__escudo">
-          <img src="img/logo-electrica.png" alt="Logo de Ingeniería Eléctrica" class="pie__escudo-img">
+        <div class="pie__escudo-wrap">
+          <div class="pie__escudo">
+            <img src="img/logo-electrica.png" alt="Logo de Ingeniería Eléctrica" class="pie__escudo-img">
+          </div>
+          <p class="pie__titulo-carrera"><strong>Ingeniería Eléctrica</strong>Facultad de Minas · Universidad Nacional de Colombia, Sede Medellín</p>
         </div>
 
         <div class="pie__pildoras-carrera">
@@ -544,8 +544,6 @@ function pintarPie() {
             <span>Recursos Drive</span>
           </a>
         </div>
-
-        <p class="pie__titulo-carrera"><strong>Ingeniería Eléctrica</strong> · Facultad de Minas · Universidad Nacional de Colombia, Sede Medellín</p>
       </div>
 
       <!-- DOS TARJETICAS (REPRESENTACIÓN / COLABORACIÓN Y DESARROLLO) -->

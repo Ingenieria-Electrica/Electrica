@@ -125,6 +125,7 @@ function pintarPrograma(p) {
     <p class="fuentes">Fuentes oficiales:
       ${p.fuentes.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo)}</a>`).join(' · ')}
     </p>`;
+  window.refrescarAnimaciones?.();
 }
 
 
@@ -137,15 +138,16 @@ function pintarPerfil(perfil) {
       <h2 id="perfil-titulo">${esc(perfil.titulo)}</h2>
       <p class="seccion-titulo__intro">${esc(perfil.intro)}</p>
     </div>
-    <ul class="perfil__tarjetas">
+    <ul class="perfil__tarjetas" data-reveal-group>
       ${perfil.rasgos.map((r) => `
-        <li class="rasgo">
+        <li class="rasgo" data-reveal-item>
           <span class="rasgo__icono">${icono(r.icono)}</span>
           <h3>${esc(r.titulo)}</h3>
           <p>${esc(r.texto)}</p>
         </li>`).join('')}
     </ul>
     <p class="perfil__fuente">${esc(perfil.fuente)}</p>`;
+  window.refrescarAnimaciones?.();
 }
 
 
@@ -241,7 +243,8 @@ function pintarGrupos(grupos) {
       <h2 id="grupos-titulo">Grupo Estudiantil · Grupo Ampère</h2>
       <p class="seccion-titulo__intro">El Grupo Ampère es el esfuerzo institucional y colectivo estudiantil insignia de Ingeniería Eléctrica en la Facultad de Minas de la Universidad Nacional de Colombia. Un espacio extracurricular donde los estudiantes consolidan valores, liderazgo y competencias técnicas por medio de la autogestión y participación en proyectos reales de ingeniería.</p>
     </div>
-    <ul class="grupos__grid-bombillas">${cardHtml}</ul>`;
+    <ul class="grupos__grid-bombillas" data-reveal>${cardHtml}</ul>`;
+  window.refrescarAnimaciones?.();
 }
 
 /* ---------- 4. Simulador Interactivo de Flujo de Potencia & Redes Inteligentes ---------- */
@@ -308,6 +311,159 @@ const DATOS_MODOS_SIMULADOR = {
     ]
   }
 };
+
+/* ---------- 4. Roadmap Interactivo de Habilidades de la Carrera ---------- */
+
+const ROADMAP_ETAPAS = [
+  {
+    badge: 'ETAPA 01 · SEMESTRES 1 – 2',
+    foco: 'Fundamentación Analítica',
+    titulo: 'Cimientos Matemáticos, Física y Circuitos DC',
+    desc: 'Construyes el lenguaje matemático y físico de la ingeniería: modelado diferencial, programación científica y resolución sistemática de redes resistivas en corriente continua.',
+    habilidades: [
+      'Análisis nodal, mallas y teoremas de Thévenin/Norton en DC',
+      'Cálculo diferencial, integral y álgebra lineal aplicada',
+      'Programación estructurada para simulación numérica',
+      'Medición básica de tensión, corriente y resistencia en laboratorio'
+    ],
+    herramientas: ['Python', 'MATLAB', 'Multímetro / Protoboard', 'Cálculo Simbólico'],
+    materias: ['Cálculo Diferencial e Integral', 'Física Mecánica', 'Análisis de Circuitos Eléctricos I', 'Fundamentos de Programación']
+  },
+  {
+    badge: 'ETAPA 02 · SEMESTRES 3 – 4',
+    foco: 'Dominio Fasorial y Campos',
+    titulo: 'Electromagnetismo, Ecuaciones y Circuitos AC',
+    desc: 'Das el salto al régimen sinusoidal permanente, los sistemas trifásicos balanceados y las leyes de Maxwell que gobiernan los campos eléctricos y magnéticos.',
+    habilidades: [
+      'Cálculo fasorial, potencia activa, reactiva y factor de potencia',
+      'Análisis de circuitos trifásicos (estrella/delta) y resonancia',
+      'Formulación de ecuaciones diferenciales y transformada de Laplace',
+      'Manejo de osciloscopio y fuentes trifásicas en laboratorio'
+    ],
+    herramientas: ['Simulink', 'Osciloscopio Digital', 'LTspice', 'MATLAB'],
+    materias: ['Física de Electricidad y Magnetismo', 'Análisis de Circuitos Eléctricos II', 'Laboratorio de Circuitos', 'Ecuaciones Diferenciales']
+  },
+  {
+    badge: 'ETAPA 03 · SEMESTRES 5 – 6',
+    foco: 'Núcleo Disciplinar',
+    titulo: 'Teoría Electromagnética, Señales y Máquinas',
+    desc: 'Modelas líneas de transmisión, transformadores, señales en el dominio de la frecuencia y electrónica análoga y digital aplicada al control de energía.',
+    habilidades: [
+      'Modelado de líneas de transmisión (parámetros R, L, C y modelo Π)',
+      'Ensayos de vacío, cortocircuito y eficiencia en transformadores',
+      'Análisis de Fourier, respuesta en frecuencia y filtrado de señales',
+      'Diseño de etapas con amplificadores operacionales y lógica digital'
+    ],
+    herramientas: ['Lab. Máquinas Eléctricas', 'MATLAB / Simulink', 'Proteus / KiCad', 'Analizador de Espectro'],
+    materias: ['Teoría Electromagnética', 'Modelado de Líneas de Transmisión', 'Máquinas Eléctricas I', 'Señales y Sistemas Lineales']
+  },
+  {
+    badge: 'ETAPA 04 · SEMESTRES 7 – 8',
+    foco: 'Sistemas de Potencia y Control',
+    titulo: 'Flujo de Carga, Máquinas II y Automatización',
+    desc: 'Operas sistemas interconectados completos: calculas flujos de potencia, controlas generadores sincrónicos y diseñas instalaciones eléctricas bajo norma RETIE.',
+    habilidades: [
+      'Flujo de carga (Newton-Raphson) y análisis de cortocircuito',
+      'Control realimentado (PID, lugar de las raíces y espacio de estados)',
+      'Operación de generadores sincrónicos y motores de inducción',
+      'Diseño de redes de distribución e instalaciones bajo RETIE / NTC 2050'
+    ],
+    herramientas: ['DIgSILENT PowerFactory', 'ETAP / PSS®E', 'AutoCAD Electrical', 'PLCs Industriales'],
+    materias: ['Análisis de Sistemas de Potencia', 'Máquinas Eléctricas II', 'Control: Entrada - Salida', 'Instalaciones Eléctricas']
+  },
+  {
+    badge: 'ETAPA 05 · SEMESTRES 9 – 10',
+    foco: 'Alta Tensión y Transición Energética',
+    titulo: 'Protecciones Digitales, Alta Tensión y Smart Grids',
+    desc: 'Lideras la confiabilidad y descarbonización del sistema eléctrico: coordinas protecciones IEC 61850, ensayas aislamiento en alta tensión e integras energías renovables.',
+    habilidades: [
+      'Coordinación de relés numéricos (ANSI 21, 50/51, 87) bajo IEC 61850',
+      'Coordinación de aislamiento, descargas y pruebas en alta tensión',
+      'Integración de solar fotovoltaica, eólica y almacenamiento BESS',
+      'Supervisión SCADA, microrredes y despacho económico sostenible'
+    ],
+    herramientas: ['Lab. Alta Tensión', 'Relés IEC 61850', 'HOMER / PVsyst', 'SCADA'],
+    materias: ['Sistemas de Protecciones Eléctricas', 'Alta Tensión', 'Automatización de Sistemas Eléctricos', 'Sistemas de Generación de Energía']
+  }
+];
+
+function configurarRoadmapHabilidades() {
+  const nodos = $$('.roadmap-nodo');
+  const panel = $('#roadmap-panel');
+  const progreso = $('#roadmap-progreso');
+  if (!nodos.length || !panel) return;
+
+  function renderEtapa(idx, animar = true) {
+    const etapa = ROADMAP_ETAPAS[idx];
+    if (!etapa) return;
+
+    nodos.forEach((n, i) => {
+      n.classList.toggle('is-activa', i === idx);
+      n.classList.toggle('is-completado', i < idx);
+      n.setAttribute('aria-selected', String(i === idx));
+    });
+
+    if (progreso) {
+      const ratio = nodos.length > 1 ? idx / (nodos.length - 1) : 0;
+      progreso.style.transform = `scaleX(${ratio})`;
+    }
+
+    const actualizarDOM = () => {
+      const badge = $('#rm-badge');
+      const foco = $('#rm-foco');
+      const titulo = $('#rm-titulo');
+      const desc = $('#rm-desc');
+      const habs = $('#rm-habilidades');
+      const herr = $('#rm-herramientas');
+      const mats = $('#rm-materias');
+
+      if (badge) badge.textContent = etapa.badge;
+      if (foco) foco.textContent = etapa.foco;
+      if (titulo) titulo.textContent = etapa.titulo;
+      if (desc) desc.textContent = etapa.desc;
+
+      if (habs) {
+        habs.innerHTML = etapa.habilidades
+          .map((h, i) => `<li><span class="roadmap-hab-num">0${i + 1}</span><span>${esc(h)}</span></li>`)
+          .join('');
+      }
+      if (herr) {
+        herr.textContent = etapa.herramientas.join(' · ');
+      }
+      if (mats) {
+        mats.textContent = etapa.materias.join(' · ');
+      }
+    };
+
+    if (!animar) {
+      actualizarDOM();
+      return;
+    }
+
+    panel.classList.add('is-cambiando');
+    setTimeout(() => {
+      actualizarDOM();
+      panel.classList.remove('is-cambiando');
+    }, 120);
+  }
+
+  nodos.forEach((nodo, idx) => {
+    nodo.addEventListener('click', () => renderEtapa(idx, true));
+    nodo.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        const sig = (idx + 1) % nodos.length;
+        nodos[sig].focus();
+        renderEtapa(sig, true);
+      } else if (e.key === 'ArrowLeft') {
+        const ant = (idx - 1 + nodos.length) % nodos.length;
+        nodos[ant].focus();
+        renderEtapa(ant, true);
+      }
+    });
+  });
+
+  renderEtapa(0, false);
+}
 
 function configurarSimuladorPotencia() {
   const tabs = $$('.simulador-tab');
@@ -384,7 +540,7 @@ cargarDatos('programa')
   .then(pintarPrograma)
   .catch((error) => mostrarErrorDeCarga($('#programa-contenido'), error));
 
-configurarSimuladorPotencia();
+configurarRoadmapHabilidades();
 iniciarLogoTesla();
 
 const porCargar = $$('[data-carga]');

@@ -1,0 +1,77 @@
+/**
+ * PLATAFORMA DIGITAL · INGENIERÍA ELÉCTRICA (UNAL MEDELLÍN)
+ * Sistema de Tokens Oficiales · Editorial Luminoso & Alta Tensión
+ * © 2026 Santiago Escobar Arias. Todos los derechos reservados.
+ */
+
+:root {
+  /* Paleta Oficial Ingeniería Eléctrica (Conservada) */
+  --ambar-electrico: #E58E00;
+  --volt-amarillo: #FFBB02;
+  --cian-electrico: #27AFC9;
+  --cian-brillante: #40C7E0;
+  --gris-metalico: #B0A6A5;
+  --marron-grafito: #6D5C55;
+  --oscuro-profundo: #1E1918;
+  --oscuro-panel: #2A2322;
+  --verde-minas: #006633;
+  --papel: #FAF7F6;
+  --papel-elevado: #FFFFFF;
+  --papel-suave: #F3EEEC;
+  --tinta: #1C1817;
+  --tinta-suave: #4A413D;
+  --gris: #786C67;
+  --linea: #E2DBD8;
+  --linea-oscura: rgba(255, 255, 255, 0.12);
+
+  /* Aliases de compatibilidad con módulos existentes */
+  --azul-petroleo: var(--oscuro-profundo);
+  --dorado-ambar: var(--volt-amarillo);
+  --dorado-suave: #FFF7DF;
+  --negro-crudo: var(--oscuro-profundo);
+  --gris-arena: var(--papel);
+  --azul-acero: var(--cian-electrico);
+  --azul-marino: #181413;
+  --verde-bosque: var(--verde-minas);
+  --turquesa: var(--cian-electrico);
+  --lima-vibrante: var(--volt-amarillo);
+  --lima-suave: #FFF7DF;
+
+  --color-primario: var(--ambar-electrico);
+  --color-acento: var(--volt-amarillo);
+  --color-secundario: var(--cian-electrico);
+  --color-institucional: var(--verde-minas);
+
+  --azul: var(--cian-electrico);
+  --azul-oscuro: var(--oscuro-profundo);
+  --azul-brillante: var(--cian-electrico);
+
+  /* Componentes de la malla */
+  --fundamentacion: #27AFC9;
+  --disciplinar: #E58E00;
+  --libre: #FFBB02;
+
+  /* Tipografías */
+  --letra-titulo: 'Space Grotesk', 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --letra-universidad: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --letra-texto: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --letra-codigo: 'JetBrains Mono', monospace;
+  --letra-estrecha: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Curvas de animación (Emil Design Eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Radios y elevación */
+  --radio-sm: 8px;
+  --radio-md: 14px;
+  --radio-lg: 20px;
+  --radio-xl: 28px;
+  --sombra-suave: 0 4px 20px -4px rgba(30, 25, 24, 0.07), 0 1px 3px rgba(30, 25, 24, 0.04);
+  --sombra-elevada: 0 18px 40px -12px rgba(30, 25, 24, 0.14), 0 4px 12px rgba(30, 25, 24, 0.05);
+  --sombra-oscura: 0 24px 48px -16px rgba(0, 0, 0, 0.45);
+
+  /* Contenedor */
+  --contenedor-max: 1200px;
+}

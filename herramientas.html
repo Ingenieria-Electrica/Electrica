@@ -1,0 +1,405 @@
+<!--
+  ==========================================================================
+  PORTAL DIGITAL OFICIAL · INGENIERÍA ELÉCTRICA
+  UNIVERSIDAD NACIONAL DE COLOMBIA · FACULTAD DE MINAS (SEDE MEDELLÍN)
+
+  Diseño, arquitectura de software y desarrollo realizado por:
+  SANTIAGO ESCOBAR ARIAS
+  Representante Estudiantil de Ingeniería de Sistemas
+  Contacto: saescobara@unal.edu.co | Instagram: @s_escobar__
+
+  © 2026 Santiago Escobar Arias. Todos los derechos reservados.
+  Obra protegida por la Ley 23 de 1982 (Colombia) y la Decisión 351 (CAN).
+  Queda prohibida su clonación, plagio o remoción de créditos de autoría.
+  ==========================================================================
+-->
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- METADATOS DE AUTORÍA Y PROPIEDAD INTELECTUAL -->
+  <meta name="author" content="Santiago Escobar Arias · Representante Estudiantil de Ingeniería de Sistemas">
+  <meta name="creator" content="Santiago Escobar Arias">
+  <meta name="publisher" content="Santiago Escobar Arias · Facultad de Minas, UNAL Medellín">
+  <meta name="copyright" content="© 2026 Santiago Escobar Arias. Todos los derechos reservados.">
+  <meta property="article:author" content="Santiago Escobar Arias">
+  <meta property="og:site_name" content="Ingeniería Eléctrica · UNAL Medellín">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Portal Ingeniería Eléctrica - UNAL Medellín",
+    "author": {
+      "@type": "Person",
+      "name": "Santiago Escobar Arias",
+      "jobTitle": "Representante Estudiantil de Ingeniería de Sistemas",
+      "email": "saescobara@unal.edu.co",
+      "affiliation": {
+        "@type": "EducationalOrganization",
+        "name": "Universidad Nacional de Colombia · Facultad de Minas"
+      }
+    },
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Santiago Escobar Arias"
+    },
+    "copyrightYear": "2026"
+  }
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herramientas · Ingeniería Eléctrica UNAL Medellín</title>
+  <meta name="description" content="Herramientas para estudiantes de Ingeniería Eléctrica: ¿Coroné? calcula qué nota necesitas para ganar la materia, la Calculadora PAPA proyecta tu promedio, Unir PDF junta tus archivos e Imagen y PDF convierte fotos y páginas, sin subirlos a ningún lado.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FAF7F6">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Eléctrica UNAL">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/titulo-electrico.css">
+  <link rel="stylesheet" href="css/herramientas.css">
+  <link rel="stylesheet" href="css/sofia.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/titulo-electrico.js" defer></script>
+  <script src="js/sofia.js" defer></script>
+</head>
+<body data-pagina="herramientas">
+
+  <div id="barra"></div>
+
+  <!-- PORTADA -->
+  <section class="portada portada--corta foto foto--panoramica">
+    <div class="contenedor portada__contenido">
+      <h1 class="portada__titulo" data-enter>
+        <span class="portada__antetitulo">Caja de</span>
+        <span class="letras-varsity" data-texto="Herramientas">Herramientas</span>
+      </h1>
+      <p class="portada__texto">Utilidades rápidas para tu vida académica, que cargan solo cuando las usas.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="seccion herramientas" aria-labelledby="herramientas-titulo">
+      <div class="contenedor">
+        <div class="seccion-titulo">
+          <h2 id="herramientas-titulo">Elige una herramienta</h2>
+          <p class="seccion-titulo__intro">Toca una fila para abrirla. Todo corre en tu dispositivo.</p>
+        </div>
+
+        <div class="herramientas__lista">
+          <!-- ¿Coroné? -->
+          <details class="herramienta" id="corone" data-herramienta="corone">
+            <summary class="herramienta__cabeza">
+              <span class="herramienta__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.6"/><path d="M6.3 10.3l1 1M12 7.5V9M17.7 10.3l-1 1"/></svg>
+              </span>
+              <span class="herramienta__textos">
+                <span class="herramienta__meta">Notas</span>
+                <span class="herramienta__nombre">¿Coroné?</span>
+                <span class="herramienta__desc">Calcula qué nota necesitas en lo que falta para ganar la materia.</span>
+              </span>
+              <span class="herramienta__abrir" aria-hidden="true"><i></i><b class="herramienta__abrir-si">Abrir</b><b class="herramienta__abrir-no">Cerrar</b></span>
+            </summary>
+            <div class="herramienta__cuerpo corone">
+              <div class="corone__rejilla">
+                <!-- Editor: notas que ya tienes -->
+                <form class="corone__editor" id="corone-form" novalidate>
+                  <div class="corone__ventana-barra" aria-hidden="true"><span>notas.py</span></div>
+                  <div class="corone__cabecera" aria-hidden="true">
+                    <span>#</span><span>Porcentaje</span><span>Nota</span><span></span>
+                  </div>
+                  <ol class="corone__filas" id="corone-filas"></ol>
+                  <button class="corone__agregar" id="corone-agregar" type="button">+ Agregar nota</button>
+
+                  <div class="corone__medidor" aria-hidden="true"><div class="corone__medidor-relleno" id="corone-medidor"></div></div>
+                  <dl class="corone__resumen">
+                    <div><dt>Evaluado</dt><dd id="corone-evaluado">0 %</dd></div>
+                    <div><dt>Acumulado</dt><dd id="corone-acumulado">0.00</dd></div>
+                    <div><dt>Falta</dt><dd id="corone-falta">100 %</dd></div>
+                  </dl>
+
+                  <label class="corone__minima">
+                    <span>Para ganar necesito</span>
+                    <input id="corone-minima" type="text" inputmode="decimal" value="3.0" autocomplete="off" aria-describedby="corone-minima-ayuda">
+                    <small id="corone-minima-ayuda">En pregrado se gana con 3.0 (2.95 se aproxima a 3.0)</small>
+                  </label>
+
+                  <p class="corone__error" id="corone-error" role="alert" hidden></p>
+                  <button class="corone__calcular" id="corone-calcular" type="submit">Calcular</button>
+                </form>
+
+                <!-- Salida: consola y mascota -->
+                <section class="corone__salida" id="corone-salida" aria-labelledby="corone-salida-titulo" data-estado="espera">
+                  <h3 class="corone__visualmente-oculto" id="corone-salida-titulo">Resultado</h3>
+                  <div class="corone__ventana-barra" aria-hidden="true"><span>terminal</span></div>
+                  <pre class="corone__consola" id="corone-consola" aria-hidden="true"><span class="corone__prompt">$</span> python3 corone.py</pre>
+                  <div class="corone__escena" aria-hidden="true">
+                    <div class="corone__chispas" id="corone-chispas"></div>
+                    <svg class="corone__pinguino" id="corone-pinguino" viewBox="0 0 16 18" shape-rendering="crispEdges"></svg>
+                  </div>
+                  <div class="corone__globo" id="corone-globo" aria-live="polite">
+                    <p class="corone__globo-nota" id="corone-nota"></p>
+                    <p class="corone__globo-texto" id="corone-texto">Llena tus notas y dale a <b>Calcular</b>.</p>
+                  </div>
+                </section>
+              </div>
+              <p class="corone__aviso">La definitiva se aproxima a un decimal (2.95 cuenta como 3.0) y la nota que te mostramos está redondeada hacia arriba para que no te quedes corto. Es una guía: la nota oficial la define tu docente según el programa de la asignatura.</p>
+            </div>
+          </details>
+
+          <!-- Calculadora PAPA -->
+          <details class="herramienta" id="papa" data-herramienta="papa">
+            <summary class="herramienta__cabeza">
+              <span class="herramienta__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01"/><path d="M8.5 18h4"/></svg>
+              </span>
+              <span class="herramienta__textos">
+                <span class="herramienta__meta">Notas</span>
+                <span class="herramienta__nombre">Calculadora PAPA</span>
+                <span class="herramienta__desc">Proyecta cómo quedará tu PAPA con las notas de este semestre.</span>
+              </span>
+              <span class="herramienta__abrir" aria-hidden="true"><i></i><b class="herramienta__abrir-si">Abrir</b><b class="herramienta__abrir-no">Cerrar</b></span>
+            </summary>
+            <div class="herramienta__cuerpo papa">
+              <div class="papa__rejilla">
+                <div class="unir__ventana">
+                  <div class="corone__ventana-barra" aria-hidden="true"><span>papa.py</span></div>
+                  <div class="papa__base">
+                    <label class="papa__campo">
+                      <span>PAPA actual</span>
+                      <input id="papa-actual" type="number" inputmode="decimal" min="0" max="5" step="0.01">
+                      <small>De 0.00 a 5.00</small>
+                    </label>
+                    <label class="papa__campo">
+                      <span>Créditos cursados</span>
+                      <input id="papa-creditos" type="number" inputmode="numeric" min="0" max="250" step="1">
+                      <small>Sin contar este semestre</small>
+                    </label>
+                  </div>
+                  <h3 class="papa__subtitulo">Materias de este semestre</h3>
+                  <p class="papa__ayuda">Los valores iniciales son un ejemplo: cámbialos por los tuyos.</p>
+                  <ol class="papa__lista" id="papa-lista" aria-label="Materias del semestre"></ol>
+                  <div class="papa__acciones">
+                    <button class="papa__boton" id="papa-agregar" type="button">+ Agregar asignatura</button>
+                    <button class="papa__boton papa__boton--quieto" id="papa-reset" type="button">Restablecer ejemplo</button>
+                  </div>
+                </div>
+
+                <div class="unir__ventana papa__salida">
+                  <div class="corone__ventana-barra" aria-hidden="true"><span>resultado</span></div>
+                  <div class="papa__resultado" aria-live="polite" aria-atomic="true">
+                    <p class="papa__etiqueta">Nuevo PAPA proyectado</p>
+                    <p class="papa__numero"><span id="papa-res">0.00</span><b id="papa-diff" data-tono="igual">0.00 =</b></p>
+                    <dl class="papa__datos">
+                      <div><dt>PAPPI del periodo</dt><dd id="papa-pappi">0.00</dd></div>
+                      <div><dt>Créditos del semestre</dt><dd id="papa-csem">0</dd></div>
+                      <div><dt>Créditos totales</dt><dd id="papa-ctot">0</dd></div>
+                      <div><dt>Estado del cupo</dt><dd id="papa-cupo" data-tono="ok">Activo</dd></div>
+                    </dl>
+                    <p class="papa__diag" id="papa-diag"></p>
+                  </div>
+                </div>
+              </div>
+              <p class="corone__aviso">Es una proyección con las notas que escribas, no un resultado oficial. El PAPA oficial lo calcula la Universidad.</p>
+            </div>
+          </details>
+
+          <!-- Unir PDF -->
+          <details class="herramienta" id="unir-pdf" data-herramienta="unir-pdf">
+            <summary class="herramienta__cabeza">
+              <span class="herramienta__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 3.5h6l3 3V13"/><path d="M11 3.5v3h3"/><path d="M5 3.5v11"/><path d="M10 10.5h6l3 3v7H10z"/><path d="M16 10.5v3h3"/><path d="M5 17.5h2.5"/><path d="M6.5 16l1.5 1.5L6.5 19"/></svg>
+              </span>
+              <span class="herramienta__textos">
+                <span class="herramienta__meta">Archivos</span>
+                <span class="herramienta__nombre">Unir PDF</span>
+                <span class="herramienta__desc">Junta varios PDF en uno, en el orden que quieras. No se sube nada.</span>
+              </span>
+              <span class="herramienta__abrir" aria-hidden="true"><i></i><b class="herramienta__abrir-si">Abrir</b><b class="herramienta__abrir-no">Cerrar</b></span>
+            </summary>
+            <div class="herramienta__cuerpo unir">
+              <div class="unir__rejilla">
+                <div class="unir__ventana">
+                  <div class="corone__ventana-barra" aria-hidden="true"><span>unir_pdf.sh</span></div>
+
+                  <label class="unir__zona" id="unir-zona">
+                    <input class="corone__visualmente-oculto" id="unir-archivos" type="file" accept="application/pdf,.pdf" multiple>
+                    <svg class="unir__zona-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v4.5h16V15"/></svg>
+                    <span class="unir__zona-titulo">Arrastra tus PDF aquí</span>
+                    <span class="unir__zona-sub">o <u>elige archivos</u>. Hasta 30, de máximo 30 MB cada uno.</span>
+                  </label>
+
+                  <ol class="unir__lista" id="unir-lista" aria-label="PDF en orden de unión"></ol>
+                  <p class="unir__vacio" id="unir-vacio">Aún no hay archivos. El orden de la lista es el orden del PDF final.</p>
+
+                  <div class="unir__acciones">
+                    <label class="unir__nombre">
+                      <span>Nombre del archivo</span>
+                      <span class="unir__nombre-campo"><input id="unir-nombre" type="text" value="unido" maxlength="80" autocomplete="off" spellcheck="false"><b>.pdf</b></span>
+                    </label>
+                    <button class="corone__calcular unir__boton" id="unir-boton" type="button" disabled><span id="unir-boton-texto">Unir PDF</span></button>
+                  </div>
+                </div>
+
+                <div class="unir__ventana unir__terminal">
+                  <div class="corone__ventana-barra" aria-hidden="true"><span>terminal</span></div>
+                  <div class="unir__registro" id="unir-registro" role="log" aria-live="polite" aria-label="Registro de la herramienta">
+                    <p><span class="corone__prompt">$</span> ./unir_pdf.sh</p>
+                    <p class="unir__dim"># esperando archivos…</p>
+                  </div>
+                  <progress class="unir__progreso" id="unir-progreso" max="100" value="0" hidden>0 %</progress>
+                  <a class="unir__descargar" id="unir-descargar" hidden download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>
+                    <span>Descargar <b id="unir-descargar-nombre"></b></span>
+                  </a>
+                  <ul class="unir__garantias">
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Tus archivos nunca salen de tu dispositivo</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z"/><path d="M9 12l2 2 4-4"/></svg>Solo acepta PDF reales: se revisa el archivo por dentro, no el nombre</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5"/></svg>Quita scripts y adjuntos ocultos del PDF final</li>
+                  </ul>
+                </div>
+              </div>
+              <dialog class="unir__dialogo" id="unir-dialogo" aria-labelledby="unir-dialogo-titulo">
+                <div class="corone__ventana-barra" aria-hidden="true"><span>taller: ~/pdf</span></div>
+                <div class="unir__dialogo-cuerpo">
+                  <svg class="unir__escena" id="unir-escena" aria-hidden="true"></svg>
+                  <h3 class="unir__dialogo-titulo" id="unir-dialogo-titulo">Uniendo tus PDF…</h3>
+                  <p class="unir__dialogo-paso" id="unir-dialogo-paso" role="status"><span class="corone__prompt">$</span> <span id="unir-dialogo-texto">preparando</span></p>
+                  <div class="unir__dialogo-barra" aria-hidden="true"><div id="unir-dialogo-relleno"></div></div>
+                  <p class="unir__dialogo-nota">Todo pasa en tu dispositivo. No cierres la pestaña.</p>
+                </div>
+              </dialog>
+              <p class="corone__aviso">Los PDF con contraseña no se pueden unir: quítasela primero. Al cerrar o recargar la página los archivos se borran de la memoria.</p>
+            </div>
+          </details>
+
+          <!-- Imagen y PDF -->
+          <details class="herramienta" id="imagen-pdf" data-herramienta="imagen-pdf">
+            <summary class="herramienta__cabeza">
+              <span class="herramienta__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="10" height="8" rx="1.5"/><path d="M4.5 10l2.5-2.5 2 2 1.3-1.3 1.7 1.6"/><circle cx="10" cy="6.3" r=".8"/><path d="M12 13h5l3 3v5h-8z"/><path d="M17 13v3h3"/><path d="M14.5 18.5h3"/><path d="M5 14v2.5A2.5 2.5 0 0 0 7.5 19H9"/><path d="M7.5 17.5L9 19l-1.5 1.5"/><path d="M19 10V8.5A2.5 2.5 0 0 0 16.5 6H15"/><path d="M16.5 4.5L15 6l1.5 1.5"/></svg>
+              </span>
+              <span class="herramienta__textos">
+                <span class="herramienta__meta">Archivos</span>
+                <span class="herramienta__nombre">Imagen y PDF</span>
+                <span class="herramienta__desc">Convierte fotos en un PDF o saca cada página de un PDF como imagen. No se sube nada.</span>
+              </span>
+              <span class="herramienta__abrir" aria-hidden="true"><i></i><b class="herramienta__abrir-si">Abrir</b><b class="herramienta__abrir-no">Cerrar</b></span>
+            </summary>
+            <div class="herramienta__cuerpo unir conv">
+              <fieldset class="conv__modos">
+                <legend class="corone__visualmente-oculto">Tipo de conversión</legend>
+                <label><input type="radio" name="conv-modo" value="a-pdf" checked><span>Imagen a PDF</span></label>
+                <label><input type="radio" name="conv-modo" value="a-img"><span>PDF a imagen</span></label>
+              </fieldset>
+
+              <div class="unir__rejilla">
+                <div class="unir__ventana">
+                  <div class="corone__ventana-barra" aria-hidden="true"><span id="conv-ventana-nombre">imagen_a_pdf.sh</span></div>
+
+                  <label class="unir__zona" id="conv-zona">
+                    <input class="corone__visualmente-oculto" id="conv-archivos" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+                    <svg class="unir__zona-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v4.5h16V15"/></svg>
+                    <span class="unir__zona-titulo" id="conv-zona-titulo">Arrastra tus imágenes aquí</span>
+                    <span class="unir__zona-sub" id="conv-zona-sub">o <u>elige imágenes</u>. JPG, PNG o WebP, hasta 30 de máximo 30 MB cada una.</span>
+                  </label>
+
+                  <ol class="unir__lista" id="conv-lista" aria-label="Archivos a convertir"></ol>
+                  <p class="unir__vacio" id="conv-vacio">Aún no hay imágenes. Cada imagen será una página, en el orden de la lista.</p>
+
+                  <div class="unir__acciones">
+                    <div class="conv__opciones" data-para="a-pdf">
+                      <label class="unir__nombre">
+                        <span>Tamaño de página</span>
+                        <select class="conv__select" id="conv-hoja">
+                          <option value="a4">A4</option>
+                          <option value="carta">Carta</option>
+                          <option value="imagen">Igual a la imagen</option>
+                        </select>
+                      </label>
+                      <label class="unir__nombre">
+                        <span>Margen</span>
+                        <select class="conv__select" id="conv-margen">
+                          <option value="ninguno">Sin margen</option>
+                          <option value="pequeno">Pequeño</option>
+                          <option value="normal">Normal</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="conv__opciones" data-para="a-img" hidden>
+                      <label class="unir__nombre">
+                        <span>Formato</span>
+                        <select class="conv__select" id="conv-formato">
+                          <option value="png">PNG, sin pérdida</option>
+                          <option value="jpg">JPG, más liviano</option>
+                        </select>
+                      </label>
+                      <label class="unir__nombre">
+                        <span>Resolución</span>
+                        <select class="conv__select" id="conv-ppp">
+                          <option value="150">150 ppp, para pantalla</option>
+                          <option value="300">300 ppp, para impresión</option>
+                        </select>
+                      </label>
+                    </div>
+                    <label class="unir__nombre">
+                      <span>Nombre del archivo</span>
+                      <span class="unir__nombre-campo"><input id="conv-nombre" type="text" value="imagenes" maxlength="80" autocomplete="off" spellcheck="false"><b id="conv-sufijo">.pdf</b></span>
+                    </label>
+                    <button class="corone__calcular unir__boton" id="conv-boton" type="button" disabled><span id="conv-boton-texto">Crear PDF</span></button>
+                  </div>
+                </div>
+
+                <div class="unir__ventana unir__terminal">
+                  <div class="corone__ventana-barra" aria-hidden="true"><span>terminal</span></div>
+                  <div class="unir__registro" id="conv-registro" role="log" aria-live="polite" aria-label="Registro de la herramienta">
+                    <p><span class="corone__prompt">$</span> ./convertir.sh</p>
+                    <p class="unir__dim"># esperando archivos…</p>
+                  </div>
+                  <progress class="unir__progreso" id="conv-progreso" max="100" value="0" hidden>0 %</progress>
+                  <a class="unir__descargar" id="conv-descargar" hidden download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>
+                    <span>Descargar <b id="conv-descargar-nombre"></b></span>
+                  </a>
+                  <div class="conv__galeria" id="conv-galeria" hidden aria-label="Páginas convertidas"></div>
+                  <ul class="unir__garantias">
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Tus archivos nunca salen de tu dispositivo</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z"/><path d="M9 12l2 2 4-4"/></svg>Revisa el archivo por dentro: solo acepta imágenes y PDF reales</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="3"/><path d="M12 21s-7-5.5-7-10a7 7 0 0 1 14 0c0 4.5-7 10-7 10z"/></svg>Quita los datos ocultos de tus fotos (ubicación y cámara)</li>
+                  </ul>
+                </div>
+              </div>
+              <dialog class="unir__dialogo" id="conv-dialogo" aria-labelledby="conv-dialogo-titulo">
+                <div class="corone__ventana-barra" aria-hidden="true"><span>taller: ~/conversion</span></div>
+                <div class="unir__dialogo-cuerpo">
+                  <svg class="unir__escena conv__escena" id="conv-escena" aria-hidden="true"></svg>
+                  <h3 class="unir__dialogo-titulo" id="conv-dialogo-titulo">Pintando tu PDF…</h3>
+                  <p class="unir__dialogo-paso" role="status"><span class="corone__prompt">$</span> <span id="conv-dialogo-texto">preparando</span></p>
+                  <div class="unir__dialogo-barra" aria-hidden="true"><div id="conv-dialogo-relleno"></div></div>
+                  <p class="unir__dialogo-nota">Todo pasa en tu dispositivo. No cierres la pestaña.</p>
+                </div>
+              </dialog>
+              <p class="corone__aviso">Los PDF con contraseña no se pueden convertir: quítasela primero. Las imágenes muy grandes se reducen a 4096 px por lado. Al cerrar o recargar la página los archivos se borran de la memoria; solo se recuerdan tus opciones.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pie"></div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/instalar.js"></script>
+  <script src="js/herramientas.js"></script>
+</body>
+</html>
