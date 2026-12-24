@@ -1,0 +1,33 @@
+---
+// Cuatro etapas unidas por un conductor que se energiza al bajar; cada foto se enciende al entrar.
+import '../styles/frentes.css';
+import Foto from './Foto.astro';
+const FRENTES = [
+  { nombre: 'Sistemas de potencia', foto: 'analizador', materias: 'Modelado de Líneas de Transmisión, Análisis de Sistemas de Potencia y Diseño de Redes',
+    texto: 'Planeas y operas las redes que llevan la energía desde las centrales hasta las ciudades, sin que se caiga el servicio.' },
+  { nombre: 'Máquinas eléctricas', foto: 'motores', materias: 'Máquinas Eléctricas I y II, su laboratorio y Sistemas de Generación',
+    texto: 'Entiendes, ensayas y escoges los generadores, transformadores y motores que mueven la industria.' },
+  { nombre: 'Alta tensión y protecciones', foto: 'aisladores', materias: 'Sistemas de Protecciones Eléctricas, Instalaciones y las optativas de Alta Tensión y Aislamiento',
+    texto: 'Proteges personas y equipos: coordinas aislamiento, puestas a tierra y relés que actúan en fracciones de segundo.' },
+  { nombre: 'Electrónica y control', foto: 'fuentes', materias: 'Electrónica Análoga y Digital, Señales, Control y Automatización de Sistemas Eléctricos',
+    texto: 'Diseñas circuitos y lazos de control que miden, deciden y automatizan lo que pasa en la red y en la planta.' },
+] as const;
+---
+<section class="sec frentes" id="frentes">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>De la central al enchufe</h2><p>Física y matemáticas puestas a mover energía. Así se reparte lo que vas a aprender.</p></div>
+    <div class="frentes__l">
+      {FRENTES.map((f, i) => (
+        <article class="frente" data-frente>
+          <span class="frente__n" aria-hidden="true">{i + 1}</span>
+          <div class="frente__f"><Foto nombre={f.foto} /></div>
+          <div class="frente__t">
+            <h3 class="sub">{f.nombre}</h3>
+            <p>{f.texto}</p>
+            <p class="frente__m"><b>En la malla:</b> {f.materias}.</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+// Perfil del egresado: las cinco áreas a la vista, en un mosaico con foto y piezas de vidrio. Los casos son ejemplos; las materias, de la malla.
+import '../styles/perfil.css';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+const AREAS = [
+  { nombre: 'Operación de sistemas de potencia', icono: 'utility-pole', materias: ['Modelado de Líneas de Transmisión', 'Análisis de Sistemas de Potencia', 'Diseño de Redes de Transmisión y Distribución'],
+    texto: 'Analizas, proyectas y supervisas redes con simulación de flujos de carga, cortocircuito y estabilidad.',
+    caso: 'un barrio nuevo sobrecarga la subestación. Corres el flujo de carga y decides qué línea reforzar.' },
+  { nombre: 'Máquinas y electrónica de potencia', icono: 'zap', materias: ['Máquinas Eléctricas I', 'Máquinas Eléctricas II', 'Electrónica Análoga II'],
+    texto: 'Modelas, operas y ensayas generadores, transformadores, motores y convertidores, cuidando el rendimiento.',
+    caso: 'un motor de planta se calienta y consume de más. Mides, comparas con su placa y encuentras la causa.' },
+  { nombre: 'Protecciones y subestaciones', icono: 'shield-check', materias: ['Sistemas de Protecciones Eléctricas', 'Instalaciones Eléctricas Industriales y Residenciales'],
+    texto: 'Diseñas protecciones por relés y coordinas el aislamiento para responder a una falla antes de que haga daño.',
+    caso: 'una falla apaga toda la fábrica. Reajustas las protecciones para que solo salga el tramo afectado.' },
+  { nombre: 'Energías renovables y redes inteligentes', icono: 'sun', materias: ['Sistemas de Generación de Energía Eléctrica', 'Termodinámica General'],
+    texto: 'Integras a la red energía solar y eólica, baterías, microrredes y generación distribuida.',
+    caso: 'una vereda sin conexión necesita energía. Dimensionas paneles y baterías para una microrred.' },
+  { nombre: 'Automatización y control', icono: 'cpu', materias: ['Control: Entrada - Salida', 'Automatización de Sistemas Eléctricos', 'Electrónica Digital'],
+    texto: 'Usas sensores, control y comunicaciones para que procesos y redes se supervisen en tiempo real.',
+    caso: 'un tablero se opera a mano y falla. Lo automatizas y pones las alarmas en una pantalla.' },
+];
+---
+<section class="sec egresado" id="egresado">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Perfil del egresado</h2><p>Sales con bases de ciencias, circuitos, máquinas y control para generar, transportar y usar la energía. Esto es lo que puedes hacer.</p></div>
+    <div class="perfil">
+      <figure class="perfil__foto"><Foto nombre="practica" /></figure>
+      {AREAS.map((a) => (
+        <article class="area" data-area>
+          <span class="area__i"><Icono nombre={a.icono} px={28} /></span>
+          <h3 class="sub">{a.nombre}</h3>
+          <p>{a.texto}</p>
+          <p class="area__caso" data-caso><b>Por ejemplo:</b> {a.caso}</p>
+          <ul class="area__m" data-materias aria-label="Materias que te preparan">{a.materias.map((m) => <li>{m}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

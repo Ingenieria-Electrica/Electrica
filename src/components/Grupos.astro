@@ -1,0 +1,21 @@
+---
+// El grupo estudiantil, con su logo y su Instagram (src/data/sitio.js)
+import Icono from './Icono.astro';
+import { SITIO } from '../data/sitio.js';
+---
+<section class="sec grupos" id="grupos">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Grupo estudiantil</h2><p>Un lugar para aprender haciendo. Escríbele por Instagram y pregunta cuándo se reúne.</p></div>
+    <div class="grupos__in" data-rejilla>
+      {SITIO.grupos.map((g) => (
+        <article class="grupo">
+          <img src={`/img/grupos/${g.id}.webp`} alt={`Logo de ${g.nombre}`} width="112" height="112" loading="lazy" decoding="async" />
+          <h3 class="sub">{g.nombre}</h3>
+          <p class="grupo__q">{g.que}</p>
+          <p>{g.texto}</p>
+          <a class="boton" href={g.instagram.url} target="_blank" rel="noopener"><Icono nombre="instagram" />{g.instagram.cuenta}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+// La carrera fuera del salón: dos filas de fotos que corren en sentidos opuestos, con botón de pausa
+import '../styles/vida.css';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+
+const FILAS = [
+  [['control', 'Alto voltaje'], ['practica', 'Banco de máquinas'], ['sala', 'Laboratorio de electrónica'], ['aisladores', 'Aisladores'], ['analisis', 'Registro de un ensayo']],
+  [['equipo', 'Montaje de ensayo'], ['analizador', 'Analizador de potencia'], ['mesa', 'Pupitre de mando'], ['motores', 'Motores'], ['fuentes', 'Instrumentos']],
+] as const;
+// Cada mitad de la tira lleva el grupo dos veces para llenar pantallas anchas; las copias no se leen en voz alta
+const VUELTAS = [0, 1, 2, 3];
+---
+<section class="sec vida" id="vida">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>La carrera también pasa fuera del salón</h2><p>Laboratorios de alto voltaje, máquinas y electrónica.</p></div>
+  </div>
+  <div class="cintas" data-cintas>
+    {FILAS.map((fila) => (
+      <div class="cinta" tabindex="0" role="group" aria-label="Fotos de actividades estudiantiles">
+        <div class="cinta__t">
+          {VUELTAS.map((v) => fila.map(([foto, pie]) => (
+            <figure class:list={{ cinta__copia: v > 0 }} aria-hidden={v > 0 ? 'true' : undefined}>
+              <Foto nombre={foto} />
+              <figcaption class="vidrio">{pie}</figcaption>
+            </figure>
+          )))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="ancho">
+    <button type="button" class="vida__pausa" id="vida-pausa" hidden><Icono nombre="pause" px={18} /><span>Pausar las fotos</span></button>
+  </div>
+</section>
+<script>import '../scripts/galeria.js';</script>

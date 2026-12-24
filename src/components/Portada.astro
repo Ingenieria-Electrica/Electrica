@@ -1,0 +1,39 @@
+---
+// La entrada: el nombre hecho de electricidad, el logo convertido en bobina de Tesla y una foto que se abre como una descarga.
+import '../styles/portada.css';
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const DATOS = [['Duración', `${p.semestres} semestres`], ['Plan', `${p.creditos} créditos`], ['Título', p.titulo]];
+const FILTROS = [['rayo-grueso', '0.03 0.1', 10, '1;6;3;9;2;7;4;8', '1.2s'], ['rayo-fino', '0.05 0.14', 6, '5;2;8;1;7;3;9;4', '0.8s']] as const;
+---
+<section class="portada" id="portada">
+  <svg class="portada__filtros" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      {FILTROS.map(([id, freq, escala, semillas, dur]) => (
+        <filter id={id} x="-8%" y="-30%" width="116%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency={freq} numOctaves="2" seed="1" result="ruido">
+            <animate attributeName="seed" values={semillas} dur={dur} calcMode="discrete" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="ruido" scale={escala} xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      ))}
+    </defs>
+  </svg>
+  <div class="ancho portada__cab">
+    <div>
+      <h1 class="portada__t"><span class="arco" data-texto="Ingeniería">Ingeniería</span> <span class="arco arco--volt" data-texto="Eléctrica">Eléctrica</span></h1>
+      <p class="portada__p">Genera, transporta y aprovecha la energía: redes, máquinas, alta tensión y transición energética. Se estudia en la Facultad de Minas, UNAL Medellín.</p>
+      <dl class="ficha">{DATOS.map(([que, valor]) => <div><dt>{que}</dt><dd>{valor}</dd></div>)}</dl>
+    </div>
+    <div class="bobina">
+      <canvas class="bobina__lienzo" aria-hidden="true"></canvas>
+      <div class="bobina__b"><img src="/img/marca/principal-sello.svg" alt="Logo de Ingeniería Eléctrica" width="220" height="220" /></div>
+      <p class="bobina__pista">Acerca el cursor o toca para atraer los arcos</p>
+    </div>
+  </div>
+  <div class="portada__f"><Foto nombre="equipo" primera /></div>
+</section>
+<script>
+  import '../scripts/rayos.js';
+</script>
