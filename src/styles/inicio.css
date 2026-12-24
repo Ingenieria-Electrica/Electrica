@@ -295,10 +295,7 @@
   }
 }
 
-/* «Por qué escogerla» cabe casi en una pantalla: cada cifra va en una línea con su explicación */
-.porque.sec {
-  padding-block: var(--e7);
-}
+/* «Por qué escogerla» compacta: cada cifra va en una línea con su explicación */
 .porque .cifras {
   display: grid;
 }
